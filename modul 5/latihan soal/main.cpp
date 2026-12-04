@@ -34,7 +34,6 @@ int main() {
         cout << "Elemen tidak ditemukan dalam list" << endl;
     }
 
-    // Nomor 4: Menghitung total nilai elemen
     cout << "Total info dari kelima elemen adalah "
          << totalInfo(L) << endl;
 

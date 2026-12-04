@@ -2,24 +2,20 @@
 #include <iostream>
 using namespace std;
 
-// Membuat queue kosong
 void createQueue(Queue &Q) {
     Q.head = -1;
     Q.tail = -1;
     Q.count = 0;
 }
 
-// Mengecek apakah queue kosong
 bool isEmptyQueue(Queue Q) {
     return Q.count == 0;
 }
 
-// Mengecek apakah queue penuh
 bool isFullQueue(Queue Q) {
     return Q.count == NMax;
 }
 
-// Menambahkan data ke dalam queue
 void enqueue(Queue &Q, infotype x) {
     if (isFullQueue(Q)) {
         cout << "Antrean Penuh!" << endl;
@@ -30,26 +26,13 @@ void enqueue(Queue &Q, infotype x) {
         Q.head = 0;
         Q.tail = 0;
     } else {
-        if (Q.tail == NMax - 1) {
-            int j = 0;
-
-            for (int i = Q.head; i <= Q.tail; i++) {
-                Q.info[j] = Q.info[i];
-                j++;
-            }
-
-            Q.tail = Q.count - 1;
-            Q.head = 0;
-        }
-
-        Q.tail++;
+        Q.tail = (Q.tail + 1) % NMax;
     }
 
     Q.info[Q.tail] = x;
     Q.count++;
 }
 
-// Menghapus data dari depan queue
 infotype dequeue(Queue &Q) {
     if (isEmptyQueue(Q)) {
         cout << "Antrean Kosong!" << endl;
@@ -63,28 +46,27 @@ infotype dequeue(Queue &Q) {
         Q.head = -1;
         Q.tail = -1;
     } else {
-        Q.head++;
+        Q.head = (Q.head + 1) % NMax;
     }
 
     return x;
 }
-
-// Menampilkan isi queue
 void printInfo(Queue Q) {
     cout << Q.head << " - " << Q.tail << " | ";
 
     if (isEmptyQueue(Q)) {
         cout << "empty queue";
     } else {
-        for (int i = Q.head; i <= Q.tail; i++) {
+        int i = Q.head;
+
+        for (int j = 0; j < Q.count; j++) {
             cout << Q.info[i] << " ";
+            i = (i + 1) % NMax;
         }
     }
 
     cout << endl;
 }
-
-// Program utama
 int main() {
     Queue Q;
 
